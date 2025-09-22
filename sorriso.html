@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorrisinho</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="hearts"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;">
+    <h1 style="color:#fff;font-size:2.5em;margin-bottom:30px;">Tirei um sorrisinho seu?</h1>
+    <button onclick="window.open('https://youtu.be/cu71GJlMHzY?si=QUzvaOD2mG0xwNrf','_blank')" style="margin-top:30px;padding:15px 40px;border-radius:25px;background:#1e90ff;color:#fff;font-size:1.2em;border:none;box-shadow:0 0 10px #1e90ff;cursor:pointer;">Não clique aqui
+    </div>
+    <script>
+    // Gera corações animados no fundo
+    const heartsContainer = document.querySelector('.hearts');
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+        heart.style.background = ['#ff69b4', '#ffb6c1', '#ff1493', '#ffc0cb'][Math.floor(Math.random()*4)];
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 500);
+    </script>
+</body>
+</html>

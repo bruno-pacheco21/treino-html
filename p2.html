@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de exercício</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="hearts"></div>
+    <header>
+        <h1>PENSE COM CALMA</h1>
+    </header>
+
+    <section>
+        <div id="escolha-numero" style="text-align:center; margin-bottom:30px;">
+            <p>Escolha um número:</p>
+            <div id="botoes-numeros">
+                <button class="btn-numero" data-num="1">1</button>
+                <button class="btn-numero" data-num="2">2</button>
+                <button class="btn-numero" data-num="3">3</button>
+                    <!-- Removed buttons 4 and 5 -->
+            </div>
+        </div>
+        <div id="resultado-foto" style="text-align:center;"></div>
+    </section>
+
+    <footer>
+        <p>&copy; BrunoPacheco</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+    // Função para mostrar foto e texto conforme número escolhido
+        const fotos = [
+            {img: 'foto1.png', texto: 'Sua beleza pesou demais meu HTML...'},
+            {img: 'foto2.png', texto: 'Mto fofis!'},
+            {img: 'foto3.png', texto: 'Não errei no bilhete quando disse que era a mais linda...'}
+        ];
+    // Controla quais números já foram escolhidos
+    let numerosEscolhidos = new Set();
+    document.querySelectorAll('.btn-numero').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const n = parseInt(this.getAttribute('data-num'));
+            const f = fotos[n-1];
+            numerosEscolhidos.add(n);
+            // Esconde o menu de escolha
+            document.getElementById('escolha-numero').style.display = 'none';
+            // Remove o texto do header
+            document.querySelector('header h1').style.display = 'none';
+            // Mostra a foto e o texto
+            document.getElementById('resultado-foto').innerHTML = `
+                <img src="${f.img}" alt="Foto ${n}" style="max-width:250px;border-radius:20px;box-shadow:0 0 20px #1e90ff;margin-bottom:15px;">
+                <div style="color:#1e90ff;font-size:1.3em;margin-top:10px;">${f.texto}</div>
+                <button id="voltar-escolha" style="margin-top:25px;padding:10px 30px;border-radius:20px;background:#1e90ff;color:#fff;font-size:1em;border:none;box-shadow:0 0 10px #1e90ff;cursor:pointer;">Escolher outro número</button>
+            `;
+            // Adiciona evento ao botão de voltar
+            document.getElementById('voltar-escolha').onclick = function() {
+                document.getElementById('escolha-numero').style.display = '';
+                document.querySelector('header h1').style.display = '';
+                document.getElementById('resultado-foto').innerHTML = '';
+                // Se todos os números foram escolhidos, redireciona
+                if (numerosEscolhidos.size === 3) {
+                    window.location.href = 'sorriso.html';
+                }
+            };
+        });
+    });
+    </script>
+    <script>
+    // Gera corações animados no fundo
+    const heartsContainer = document.querySelector('.hearts');
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+        heart.style.background = ['#ff69b4', '#ffb6c1', '#ff1493', '#ffc0cb'][Math.floor(Math.random()*4)];
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
